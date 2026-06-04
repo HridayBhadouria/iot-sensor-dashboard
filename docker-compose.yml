@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      # allow the containerised frontend to call the API
+      CORS_ORIGINS: "http://localhost:4173,http://127.0.0.1:4173"
+    volumes:
+      - sensor-data:/app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4173:4173"
+    depends_on:
+      - backend
+
+volumes:
+  sensor-data:
